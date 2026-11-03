@@ -1,11 +1,15 @@
 :root {
   color-scheme: light;
   --paper: #f3ecdf;
+  --paper-raised: #fffdf8;
   --ink: #1f1a14;
   --ink-soft: #5e564c;
   --line: #d9cbb8;
   --teal: #0e6b62;
+  --teal-deep: #0a4f49;
+  --pin: #8a5a12;
   --danger: #8d2f2f;
+  --shadow: 0 16px 40px rgba(70, 48, 22, 0.08);
   --serif: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
   --sans: "Avenir Next", "Segoe UI", sans-serif;
 }
@@ -18,59 +22,354 @@ body {
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(circle at top left, rgba(14, 107, 98, 0.08), transparent 32rem),
+    radial-gradient(circle at top left, rgba(14, 107, 98, 0.08), transparent 28rem),
     var(--paper);
   color: var(--ink);
   font-family: var(--sans);
 }
 
-.shell {
-  max-width: 40rem;
-  margin: 0 auto;
-  padding: 18vh 1.5rem 3rem;
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.desk {
+  display: grid;
+  grid-template-columns: minmax(19rem, 24rem) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.4rem 1rem 1.2rem;
+  border-right: 1px solid var(--line);
+  background: rgba(255, 253, 248, 0.55);
+}
+
+.brand h1,
+.placeholder h2,
+.field span {
+  font-family: var(--serif);
 }
 
 .eyebrow {
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.35rem;
   color: var(--teal);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-h1 {
+.brand h1 {
   margin: 0;
-  font-family: var(--serif);
-  font-size: 4.5rem;
+  font-size: 3rem;
   font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 0.9;
 }
 
-.lede {
-  margin: 1rem 0 0;
-  max-width: 28rem;
+.lede,
+.placeholder p,
+.hint,
+.note-excerpt,
+.note-meta,
+.feedback {
   color: var(--ink-soft);
+}
+
+.lede {
+  margin: 0.7rem 0 0;
   font-family: var(--serif);
-  font-size: 1.35rem;
+  font-size: 1.05rem;
   line-height: 1.4;
 }
 
-.status {
-  display: inline-block;
-  margin-top: 1.75rem;
-  padding: 0.45rem 0.7rem;
+.search input,
+.field input,
+.field textarea {
+  width: 100%;
   border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: var(--paper-raised);
+  padding: 0.7rem 0.8rem;
+}
+
+.search input:focus,
+.field input:focus,
+.field textarea:focus {
+  outline: 2px solid rgba(14, 107, 98, 0.35);
+  border-color: var(--teal);
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  min-height: 1.8rem;
+}
+
+.chip,
+.primary,
+.quiet,
+.danger,
+.pin-button {
   border-radius: 999px;
-  background: rgba(255, 253, 248, 0.7);
+  border: 1px solid var(--line);
+  background: transparent;
+}
+
+.chip {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+  padding: 0.25rem 0.6rem;
+  color: var(--ink-soft);
+}
+
+.chip span,
+.pin-mark {
+  color: var(--pin);
+}
+
+.chip-active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #f6fffd;
+}
+
+.chip-active span {
+  color: #f3d7a4;
+}
+
+.primary {
+  border-color: var(--teal-deep);
+  background: var(--teal);
+  color: #f6fffd;
+  padding: 0.6rem 0.9rem;
+  font-weight: 600;
+}
+
+.primary:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.note-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.note-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.35rem;
+  align-items: stretch;
+}
+
+.note {
+  text-align: left;
+  border: 1px solid transparent;
+  border-radius: 0.9rem;
+  background: transparent;
+  padding: 0.7rem 0.75rem;
+}
+
+.note-active,
+.note:hover {
+  background: var(--paper-raised);
+  border-color: var(--line);
+  box-shadow: var(--shadow);
+}
+
+.note-title,
+.note-excerpt,
+.note-meta {
+  display: block;
+}
+
+.note-title {
+  font-weight: 700;
+}
+
+.pin-mark {
+  margin-right: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.note-excerpt {
+  margin-top: 0.25rem;
   font-size: 0.92rem;
 }
 
-.status-ready {
-  color: var(--teal);
+.note-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
 }
 
-.status-offline {
+.pin-button,
+.quiet,
+.danger {
+  padding: 0.4rem 0.7rem;
+}
+
+.pin-button {
+  align-self: center;
+  color: var(--pin);
+  background: var(--paper-raised);
+}
+
+.empty {
+  padding: 0.8rem 0.2rem;
+  color: var(--ink-soft);
+}
+
+.sheet {
+  padding: 1.5rem clamp(1rem, 4vw, 3.5rem) 2rem;
+}
+
+.banner,
+.feedback-error {
   color: var(--danger);
+}
+
+.banner {
+  margin: 0 0 1rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #e3b4b4;
+  border-radius: 0.8rem;
+  background: #fff6f4;
+}
+
+.placeholder {
+  max-width: 36rem;
+  padding-top: 12vh;
+}
+
+.placeholder h2 {
+  margin: 0;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.placeholder p {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  max-width: 46rem;
+  min-height: calc(100vh - 3rem);
+}
+
+.editor-bar,
+.editor-actions,
+.pin-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.editor-bar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.pin-toggle input {
+  accent-color: var(--teal);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field span {
+  font-size: 0.95rem;
+}
+
+.field-grow {
+  flex: 1;
+}
+
+.field textarea {
+  min-height: 22rem;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.danger {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: #fff8f6;
+}
+
+.danger-text {
+  color: var(--danger);
+}
+
+.feedback {
+  min-height: 1.2rem;
+  margin: 0;
+}
+
+@media (max-width: 860px) {
+  .desk {
+    grid-template-columns: 1fr;
+  }
+
+  .rail {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .note-list {
+    max-height: 22rem;
+  }
+
+  .placeholder {
+    padding-top: 1rem;
+  }
+
+  .editor,
+  .field textarea {
+    min-height: 16rem;
+  }
 }
