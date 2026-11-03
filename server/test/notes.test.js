@@ -86,12 +86,27 @@ test('filters notes by search and tag', async (t) => {
   });
   await api(base, '/api/notes', {
     method: 'POST',
+    body: JSON.stringify({ title: '1000 wool', body: 'A different bolt', tags: ['cloth'] }),
+  });
+  await api(base, '/api/notes', {
+    method: 'POST',
     body: JSON.stringify({ title: 'Cedar box', body: 'Spare buttons', tags: ['wood'] }),
+  });
+  await api(base, '/api/notes', {
+    method: 'POST',
+    body: JSON.stringify({ title: 'a_b spool', body: 'Literal underscore' }),
+  });
+  await api(base, '/api/notes', {
+    method: 'POST',
+    body: JSON.stringify({ title: 'axb spool', body: 'Letter between' }),
   });
 
   const search = await api(base, '/api/notes?q=' + encodeURIComponent('100%'));
   assert.equal(search.status, 200);
   assert.deepEqual(search.body.notes.map((note) => note.title), ['100% wool']);
+
+  const underscore = await api(base, '/api/notes?q=' + encodeURIComponent('a_b'));
+  assert.deepEqual(underscore.body.notes.map((note) => note.title), ['a_b spool']);
 
   const tagged = await api(base, '/api/notes?tag=wood');
   assert.deepEqual(tagged.body.notes.map((note) => note.title), ['Cedar box']);

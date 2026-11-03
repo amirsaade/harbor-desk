@@ -1,3 +1,5 @@
+import { escapeLike } from './validate.js';
+
 export function createNoteStore(db) {
   const insertNote = db.prepare(`
     INSERT INTO notes (title, body, pinned, created_at, updated_at)
@@ -110,7 +112,8 @@ export function createNoteStore(db) {
 
   return {
     list({ q = '', tag = '' } = {}) {
-      return selectMany.all(q, q, q, tag, tag).map(toNote);
+      const like = escapeLike(q);
+      return selectMany.all(q, like, like, tag, tag).map(toNote);
     },
 
     tags() {
