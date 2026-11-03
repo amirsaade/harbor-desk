@@ -1,0 +1,76 @@
+:root {
+  color-scheme: light;
+  --paper: #f3ecdf;
+  --ink: #1f1a14;
+  --ink-soft: #5e564c;
+  --line: #d9cbb8;
+  --teal: #0e6b62;
+  --danger: #8d2f2f;
+  --serif: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  --sans: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(14, 107, 98, 0.08), transparent 32rem),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+}
+
+.shell {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 18vh 1.5rem 3rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--teal);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 4.5rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+}
+
+.lede {
+  margin: 1rem 0 0;
+  max-width: 28rem;
+  color: var(--ink-soft);
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  line-height: 1.4;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 1.75rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.7);
+  font-size: 0.92rem;
+}
+
+.status-ready {
+  color: var(--teal);
+}
+
+.status-offline {
+  color: var(--danger);
+}

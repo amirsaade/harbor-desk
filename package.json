@@ -1,0 +1,27 @@
+{
+  "name": "harbor-desk",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Local notes desk with a small API and a web client.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "node --disable-warning=ExperimentalWarning --watch server/src/index.js",
+    "dev:web": "vite",
+    "start": "node --disable-warning=ExperimentalWarning server/src/index.js",
+    "test": "node --disable-warning=ExperimentalWarning --test server/test/**/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^6.2.0"
+  }
+}
